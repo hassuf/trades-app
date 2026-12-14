@@ -1,9 +1,7 @@
-import { createBrowserClient } from "@supabase/ssr";
+import { createDemoClient } from "@/lib/demo/client";
 
-// One place to create the Supabase connection used in the browser.
+// Demo mode: no Supabase. Everything runs against sample data in the browser.
+// See lib/demo/ for the fake client and the sample data.
 export function createClient() {
-  return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  return createDemoClient();
 }

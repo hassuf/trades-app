@@ -116,6 +116,12 @@ export default function NavBar() {
             >
               FairWork
             </Link>
+            <span
+              title="Demo: trades, prices and jobs are sample data"
+              className="-ml-1 rounded-full bg-[var(--sand)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-soft)] lg:-ml-7"
+            >
+              Demo
+            </span>
 
             {/* Sections differ by side */}
             <div className="hidden items-center gap-7 lg:flex">

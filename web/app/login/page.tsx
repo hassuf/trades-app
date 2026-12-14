@@ -42,6 +42,28 @@ export default function LoginPage() {
     <main className="page">
       <h1 className="h1">Log in</h1>
 
+      <div className="rounded-xl bg-[var(--sand)] p-4 text-sm">
+        <p className="font-semibold">Demo mode: any password works.</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {[
+            ["Homeowner", "homeowner@demo.com"],
+            ["Trade (plumber)", "pro@demo.com"],
+          ].map(([label, demoEmail]) => (
+            <button
+              key={demoEmail}
+              type="button"
+              className="pill"
+              onClick={() => {
+                setEmail(demoEmail);
+                setPassword("demo");
+              }}
+            >
+              {label}: {demoEmail}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="field">
           Email

@@ -1,3 +1,5 @@
+import { demoFileUrl } from "@/lib/demo/client";
+
 export type RateItem = {
   id: string;
   title: string;
@@ -30,9 +32,10 @@ export const tierLabel: Record<string, string> = {
 };
 
 // Web address for an uploaded photo or video.
+// Demo mode: sample photos live in /public/demo; uploads are kept in the browser.
 export function mediaUrl(path: string) {
-  if (path.startsWith("http")) return path;
-  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/portfolio/${path}`;
+  if (/^(https?:|blob:|data:|\/)/.test(path)) return path;
+  return demoFileUrl(path) ?? "/demo/drywall.svg";
 }
 
 // "2026-03-01" -> "Mar 2026"
@@ -44,8 +47,7 @@ export function monthLabel(date: string | null) {
 
 // Web address for a photo or video attached to a job post.
 export function jobMediaUrl(path: string) {
-  if (path.startsWith("http")) return path;
-  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/jobs/${path}`;
+  return mediaUrl(path);
 }
 
 export const timingLabel: Record<string, string> = {

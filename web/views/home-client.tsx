@@ -1,0 +1,8 @@
+"use client";
+
+import DemoRender from "@/components/demo-render";
+import View from "./home-view";
+
+export default function Client(props: { params?: Record<string, string>; searchParams?: Record<string, string> }) {
+  return <DemoRender render={View} {...props} />;
+}
